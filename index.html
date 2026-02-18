@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أعمدة البيت">
+<title>أعمدة البيت | CRM</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     LOGIN SCREEN
+══════════════════════════════════════ -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="7" y="13" width="9" height="39" rx="2.5" fill="currentColor" opacity="0.9"/>
+        <rect x="25.5" y="6" width="9" height="46" rx="2.5" fill="currentColor" opacity="0.9"/>
+        <rect x="44" y="13" width="9" height="39" rx="2.5" fill="currentColor" opacity="0.9"/>
+        <rect x="5" y="8" width="50" height="7" rx="2.5" fill="currentColor" opacity="0.6"/>
+        <rect x="5" y="50" width="50" height="7" rx="2.5" fill="currentColor" opacity="0.6"/>
+      </svg>
+      <div>
+        <h1>أعمدة البيت</h1>
+        <p>نظام إدارة الزبائن</p>
+      </div>
+    </div>
+
+    <!-- tabs -->
+    <div class="login-tabs" id="loginTabs">
+      <button class="ltab active" onclick="switchTab('login')">تسجيل دخول</button>
+      <button class="ltab" onclick="switchTab('register')">طلب حساب جديد</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm" class="login-form">
+      <div class="lfield">
+        <label>اسم المستخدم</label>
+        <input id="luname" type="text" placeholder="admin" autocomplete="username">
+      </div>
+      <div class="lfield">
+        <label>كلمة المرور</label>
+        <input id="lpwd" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div class="login-err" id="loginErr">اسم المستخدم أو كلمة المرور غير صحيحة</div>
+      <button class="btn-login" onclick="doLogin()">دخول</button>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="registerForm" class="login-form" style="display:none">
+      <div class="lfield">
+        <label>الاسم الكامل</label>
+        <input id="rfull" type="text" placeholder="محمد أحمد">
+      </div>
+      <div class="lfield">
+        <label>اسم المستخدم</label>
+        <input id="runame" type="text" placeholder="اختر اسم مستخدم فريد">
+      </div>
+      <div class="lfield">
+        <label>كلمة المرور</label>
+        <input id="rpwd" type="password" placeholder="••••••••">
+      </div>
+      <div class="fnote warn">⏳ سيتم مراجعة طلبك من المشرف قبل تفعيل حسابك</div>
+      <div class="login-err" id="regErr"></div>
+      <button class="btn-login" onclick="doRegister()">إرسال الطلب</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MAIN APP
+══════════════════════════════════════ -->
+<div id="app">
+
+  <!-- HEADER -->
+  <header class="hdr">
+    <div class="hdr-inner">
+      <div class="brand">
+        <div class="brand-logo" id="brandLogo" onclick="openSettings()" title="إعدادات">
+          <svg viewBox="0 0 60 60" fill="none" style="width:26px;height:26px">
+            <rect x="7" y="13" width="9" height="39" rx="2.5" fill="currentColor" opacity="0.9"/>
+            <rect x="25.5" y="6" width="9" height="46" rx="2.5" fill="currentColor" opacity="0.9"/>
+            <rect x="44" y="13" width="9" height="39" rx="2.5" fill="currentColor" opacity="0.9"/>
+            <rect x="5" y="8" width="50" height="7" rx="2.5" fill="currentColor" opacity="0.6"/>
+            <rect x="5" y="50" width="50" height="7" rx="2.5" fill="currentColor" opacity="0.6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">أعمدة البيت</div>
+          <div class="brand-sub">تجارة الأخشاب</div>
+        </div>
+      </div>
+
+      <div class="hdr-search">
+        <span class="si">🔍</span>
+        <input id="srch" type="text" placeholder="ابحث بالاسم، الهاتف، الكلمات المفتاحية..." oninput="render()">
+      </div>
+
+      <div class="hdr-actions">
+        <!-- theme toggle -->
+        <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="تغيير الثيم">🌙</button>
+
+        <!-- pending requests (admin/subadmin only) -->
+        <button class="icon-btn" id="pendingBtn" onclick="openPending()" title="الطلبات المعلقة" style="display:none">
+          📥<div class="notif-badge" id="pendingDot" style="display:none"></div>
+        </button>
+
+        <!-- user chip -->
+        <div class="user-chip" onclick="openUserMenu()">
+          <div class="uc-av" id="ucAv">م</div>
+          <div>
+            <div class="uc-name" id="ucName">المشرف</div>
+            <div class="uc-role" id="ucRole">مشرف رئيسي</div>
+          </div>
+        </div>
+
+        <!-- add button -->
+        <button class="btn-primary" id="addBtn" onclick="openAdd()">
+          <span style="font-size:16px">＋</span>
+          <span>إضافة زبون</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- STATS -->
+    <div class="stats">
+      <div class="sc"><div class="sc-icon">👥</div><div class="sc-num" id="sTotal">0</div><div class="sc-lbl">إجمالي الزبائن</div></div>
+      <div class="sc"><div class="sc-icon">📍</div><div class="sc-num" id="sRegs">0</div><div class="sc-lbl">المناطق</div></div>
+      <div class="sc"><div class="sc-icon">🔍</div><div class="sc-num" id="sFiltered">0</div><div class="sc-lbl">النتائج الحالية</div></div>
+      <div class="sc"><div class="sc-icon">📅</div><div class="sc-num" id="sToday">0</div><div class="sc-lbl">مضاف اليوم</div></div>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+      <div class="filter-scroll" id="ftabs"></div>
+      <button class="icon-btn" id="vbtn" onclick="toggleView()" title="تغيير العرض" style="flex-shrink:0">⊞</button>
+    </div>
+
+    <!-- GRID -->
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
+
+<!-- ══════════════════════════════════════
+     MODALS
+══════════════════════════════════════ -->
+
+<!-- ADD / EDIT CUSTOMER -->
+<div class="ov" id="cModal">
+  <div class="modal">
+    <div class="mh"><div class="mt" id="mTitle">➕ إضافة زبون</div><button class="bx" onclick="closeCM()">✕</button></div>
+    <div class="mb">
+      <div class="fg"><label class="fl">الاسم <span class="req">*</span></label><input class="fi" id="fName" placeholder="اسم الزبون الكامل"></div>
+      <div class="fg"><label class="fl">رقم الهاتف <span class="opt">(اختياري)</span></label><input class="fi" id="fPhone" placeholder="07xxxxxxxx" dir="ltr"></div>
+      <div class="fg"><label class="fl">رابط الموقع <span class="req">*</span></label><input class="fi" id="fUrl" placeholder="https://maps.google.com/..." dir="ltr"></div>
+      <div class="fg">
+        <label class="fl">المنطقة <span class="req">*</span></label>
+        <div class="rr">
+          <select class="fs" id="fReg"><option value="">— اختر المنطقة —</option></select>
+          <button class="btn-sm" onclick="quickReg()">＋ منطقة</button>
+        </div>
+      </div>
+      <div class="fg"><label class="fl">ملاحظات <span class="opt">(اختياري)</span></label><textarea class="fta" id="fNotes" placeholder="أي معلومات إضافية..."></textarea></div>
+      <div class="fnote warn" id="pendingNote" style="display:none">⏳ سيُرسل طلبك للمشرف للموافقة عليه قبل الإضافة</div>
+      <div class="mf">
+        <button class="bsave" onclick="saveC()" id="saveBtn">💾 حفظ</button>
+        <button class="bcanc" onclick="closeCM()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PENDING REQUESTS -->
+<div class="ov" id="pendingModal">
+  <div class="modal modal-lg">
+    <div class="mh"><div class="mt">📥 الطلبات المعلقة</div><button class="bx" onclick="closeM('pendingModal')">✕</button></div>
+    <div class="mb">
+      <!-- pending customers -->
+      <div class="section-lbl">طلبات إضافة زبائن</div>
+      <div id="pendingCList"></div>
+
+      <!-- pending registrations (admin only) -->
+      <div id="pendingRegWrap">
+        <hr class="divider">
+        <div class="section-lbl">طلبات تسجيل حسابات جديدة</div>
+        <div id="pendingRegList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- USER MENU -->
+<div class="ov" id="userMenuModal">
+  <div class="modal">
+    <div class="mh"><div class="mt">👤 حسابي</div><button class="bx" onclick="closeM('userMenuModal')">✕</button></div>
+    <div class="mb">
+      <!-- user info -->
+      <div style="display:flex;align-items:center;gap:14px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:18px;">
+        <div style="width:52px;height:52px;border-radius:50%;background:var(--bg4);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;" id="umAv">م</div>
+        <div>
+          <div style="font-size:16px;font-weight:700;" id="umName"></div>
+          <div style="font-size:13px;color:var(--text2);margin-top:3px;" id="umMeta"></div>
+        </div>
+      </div>
+
+      <!-- menu options -->
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn-sm" style="width:100%;text-align:right;padding:13px 16px;" onclick="closeM('userMenuModal');openSecurity()">🔐 إعدادات الأمان</button>
+        <div id="adminMenuItems"></div>
+        <hr class="divider" style="margin:4px 0;">
+        <button class="btn-sm" style="width:100%;text-align:right;padding:13px 16px;color:var(--red);" onclick="doLogout()">🚪 تسجيل الخروج</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECURITY SETTINGS -->
+<div class="ov" id="secModal">
+  <div class="modal">
+    <div class="mh"><div class="mt">🔐 إعدادات الأمان</div><button class="bx" onclick="closeM('secModal')">✕</button></div>
+    <div class="mb">
+      <!-- Change username -->
+      <div class="sec-section">
+        <div class="sec-title">👤 <span>تغيير اسم المستخدم</span></div>
+        <div class="fg"><label class="fl">اسم المستخدم الحالي <span class="req">للتأكيد</span></label><input class="fi" id="secCurrentU" placeholder="أدخل اسمك الحالي"></div>
+        <div class="fg"><label class="fl">اسم المستخدم الجديد</label><input class="fi" id="secNewU" placeholder="الاسم الجديد"></div>
+        <div class="fg"><label class="fl">كلمة المرور <span class="req">للتأكيد</span></label><input class="fi" type="password" id="secPwdU" placeholder="••••••••"></div>
+        <button class="bsave" onclick="changeUsername()" style="width:100%">تغيير الاسم</button>
+      </div>
+
+      <!-- Change password -->
+      <div class="sec-section">
+        <div class="sec-title">🔑 <span>تغيير كلمة المرور</span></div>
+        <div class="fg"><label class="fl">كلمة المرور الحالية</label><input class="fi" type="password" id="secOldP" placeholder="••••••••"></div>
+        <div class="fg"><label class="fl">كلمة المرور الجديدة</label><input class="fi" type="password" id="secNewP" placeholder="••••••••"></div>
+        <div class="fg"><label class="fl">تأكيد كلمة المرور الجديدة</label><input class="fi" type="password" id="secConfP" placeholder="••••••••"></div>
+        <button class="bsave" onclick="changePassword()" style="width:100%">تغيير كلمة المرور</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- USERS MANAGEMENT (admin) -->
+<div class="ov" id="usersModal">
+  <div class="modal modal-lg">
+    <div class="mh"><div class="mt">👥 إدارة المستخدمين</div><button class="bx" onclick="closeM('usersModal')">✕</button></div>
+    <div class="mb">
+      <div class="section-lbl">جميع المستخدمين</div>
+      <div id="usersList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITY LOG -->
+<div class="ov" id="logModal">
+  <div class="modal modal-lg">
+    <div class="mh"><div class="mt">📋 سجل النشاط</div><button class="bx" onclick="closeM('logModal')">✕</button></div>
+    <div class="mb">
+      <div id="logList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- REGION MANAGER -->
+<div class="ov" id="rModal">
+  <div class="modal">
+    <div class="mh"><div class="mt">🗂️ إدارة التصنيفات</div><button class="bx" onclick="closeM('rModal')">✕</button></div>
+    <div class="mb">
+      <div id="rList" style="max-height:320px;overflow-y:auto;margin-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--bg4) transparent;"></div>
+      <div class="rr">
+        <input class="fi" id="nri" placeholder="اسم منطقة جديدة..." style="flex:1" onkeydown="if(event.key==='Enter')addReg()">
+        <button class="bsave" style="width:auto;padding:11px 16px;font-size:13px" onclick="addReg()">إضافة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div class="ov" id="settingsModal">
+  <div class="modal">
+    <div class="mh"><div class="mt">⚙️ الإعدادات</div><button class="bx" onclick="closeM('settingsModal')">✕</button></div>
+    <div class="mb">
+      <div class="sec-section">
+        <div class="sec-title">🏢 <span>شعار الشركة</span></div>
+        <div style="border:2px dashed var(--border2);border-radius:12px;padding:22px;text-align:center;cursor:pointer;transition:var(--t);position:relative;" id="logoArea">
+          <input type="file" accept="image/*" onchange="upLogo(event)" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;">
+          <div id="logoWrap" style="font-size:28px;margin-bottom:8px;">🏢</div>
+          <div style="font-size:13px;color:var(--text3);">اضغط لرفع شعارك<br><small>PNG · JPG · SVG</small></div>
+        </div>
+      </div>
+      <button class="bsave" style="width:100%" onclick="closeM('settingsModal')">تم ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ══════════════════════════════════════
+     SCRIPT
+══════════════════════════════════════ -->
+
+<script src="app.js"></script>
+</body>
+</html>
