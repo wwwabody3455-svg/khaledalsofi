@@ -3,309 +3,236 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="أعمدة البيت">
-<title>أعمدة البيت | CRM</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<title>أعمدة البيت | Home Pillars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="logo.js"></script>
 </head>
 <body>
-
-<!-- ══════════════════════════════════════
-     LOGIN SCREEN
-══════════════════════════════════════ -->
-<div id="loginScreen">
-  <div class="login-box">
-    <div class="login-logo">
-      <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="7" y="13" width="9" height="39" rx="2.5" fill="currentColor" opacity="0.9"/>
-        <rect x="25.5" y="6" width="9" height="46" rx="2.5" fill="currentColor" opacity="0.9"/>
-        <rect x="44" y="13" width="9" height="39" rx="2.5" fill="currentColor" opacity="0.9"/>
-        <rect x="5" y="8" width="50" height="7" rx="2.5" fill="currentColor" opacity="0.6"/>
-        <rect x="5" y="50" width="50" height="7" rx="2.5" fill="currentColor" opacity="0.6"/>
-      </svg>
-      <div>
-        <h1>أعمدة البيت</h1>
-        <p>نظام إدارة الزبائن</p>
+<div id="loginPage" class="page active">
+  <div class="login-bg">
+    <div class="login-particles" id="particles"></div>
+    <div class="login-container">
+      <div id="loginView">
+        <div class="login-logo-wrap">
+          <div class="official-logo-wrap"><img id="loginLogoImg" class="official-logo" alt="Home Pillars"></div>
+          <p class="company-sub-login">نظام إدارة مواقع الزبائن</p>
+        </div>
+        <div class="login-card">
+          <h2>تسجيل الدخول</h2>
+          <div class="form-group"><label>اسم المستخدم</label><div class="input-wrap"><span class="input-icon">&#128100;</span><input type="text" id="loginUsername" placeholder="اسم المستخدم" autocomplete="username"></div></div>
+          <div class="form-group"><label>كلمة المرور</label><div class="input-wrap"><span class="input-icon">&#128274;</span><input type="password" id="loginPassword" placeholder="كلمة المرور" autocomplete="current-password"><button class="eye-btn" onclick="togglePass('loginPassword',this)">&#128065;</button></div></div>
+          <div class="remember-row"><label class="checkbox-label"><input type="checkbox" id="rememberMe"><span class="checkmark"></span>تذكرني</label></div>
+          <div class="login-error" id="loginError"></div>
+          <button class="btn-primary btn-full" onclick="login()"><span>دخول</span><span class="btn-arrow">&#8592;</span></button>
+          <div class="login-divider"><span>أو</span></div>
+          <button class="btn-secondary btn-full" onclick="showRegisterView()">إنشاء حساب جديد</button>
+          <div class="login-hint"><small>المشرف: admin / admin123</small></div>
+        </div>
       </div>
-    </div>
-
-    <!-- tabs -->
-    <div class="login-tabs" id="loginTabs">
-      <button class="ltab active" onclick="switchTab('login')">تسجيل دخول</button>
-      <button class="ltab" onclick="switchTab('register')">طلب حساب جديد</button>
-    </div>
-
-    <!-- LOGIN FORM -->
-    <div id="loginForm" class="login-form">
-      <div class="lfield">
-        <label>اسم المستخدم</label>
-        <input id="luname" type="text" placeholder="admin" autocomplete="username">
+      <div id="registerView" style="display:none">
+        <div class="login-logo-wrap"><div class="official-logo-wrap small"><img id="regLogoImg" class="official-logo" alt="Home Pillars"></div></div>
+        <div class="login-card">
+          <h2>طلب إنشاء حساب</h2>
+          <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:20px;text-align:center">يحتاج الحساب إلى موافقة المشرف</p>
+          <div class="form-group"><label>الاسم الكامل *</label><div class="input-wrap"><span class="input-icon">&#128100;</span><input type="text" id="regName" placeholder="اسمك الكامل"></div></div>
+          <div class="form-group"><label>اسم المستخدم *</label><div class="input-wrap"><span class="input-icon">@</span><input type="text" id="regUsername" placeholder="username"></div></div>
+          <div class="form-group"><label>كلمة المرور *</label><div class="input-wrap"><span class="input-icon">&#128274;</span><input type="password" id="regPassword" placeholder="كلمة المرور"><button class="eye-btn" onclick="togglePass('regPassword',this)">&#128065;</button></div></div>
+          <div class="form-group"><label>رقم الهاتف</label><div class="input-wrap"><span class="input-icon">&#128222;</span><input type="tel" id="regPhone" placeholder="07xxxxxxxx"></div></div>
+          <div class="login-error" id="regError"></div>
+          <button class="btn-primary btn-full" onclick="registerRequest()">إرسال الطلب</button>
+          <button class="btn-secondary btn-full" style="margin-top:10px" onclick="showLoginView()">&#8592; العودة</button>
+        </div>
       </div>
-      <div class="lfield">
-        <label>كلمة المرور</label>
-        <input id="lpwd" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+      <div id="pendingView" style="display:none">
+        <div class="login-card" style="text-align:center">
+          <div style="font-size:48px;margin-bottom:16px">&#9203;</div>
+          <h2 style="margin-bottom:12px">طلبك قيد المراجعة</h2>
+          <p style="color:var(--text-muted);margin-bottom:24px">تم إرسال طلبك بنجاح. انتظر موافقة المشرف.</p>
+          <button class="btn-secondary btn-full" onclick="showLoginView()">&#8592; العودة</button>
+        </div>
       </div>
-      <div class="login-err" id="loginErr">اسم المستخدم أو كلمة المرور غير صحيحة</div>
-      <button class="btn-login" onclick="doLogin()">دخول</button>
-    </div>
-
-    <!-- REGISTER FORM -->
-    <div id="registerForm" class="login-form" style="display:none">
-      <div class="lfield">
-        <label>الاسم الكامل</label>
-        <input id="rfull" type="text" placeholder="محمد أحمد">
-      </div>
-      <div class="lfield">
-        <label>اسم المستخدم</label>
-        <input id="runame" type="text" placeholder="اختر اسم مستخدم فريد">
-      </div>
-      <div class="lfield">
-        <label>كلمة المرور</label>
-        <input id="rpwd" type="password" placeholder="••••••••">
-      </div>
-      <div class="fnote warn">⏳ سيتم مراجعة طلبك من المشرف قبل تفعيل حسابك</div>
-      <div class="login-err" id="regErr"></div>
-      <button class="btn-login" onclick="doRegister()">إرسال الطلب</button>
     </div>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════
-     MAIN APP
-══════════════════════════════════════ -->
-<div id="app">
-
-  <!-- HEADER -->
-  <header class="hdr">
-    <div class="hdr-inner">
-      <div class="brand">
-        <div class="brand-logo" id="brandLogo" onclick="openSettings()" title="إعدادات">
-          <svg viewBox="0 0 60 60" fill="none" style="width:26px;height:26px">
-            <rect x="7" y="13" width="9" height="39" rx="2.5" fill="currentColor" opacity="0.9"/>
-            <rect x="25.5" y="6" width="9" height="46" rx="2.5" fill="currentColor" opacity="0.9"/>
-            <rect x="44" y="13" width="9" height="39" rx="2.5" fill="currentColor" opacity="0.9"/>
-            <rect x="5" y="8" width="50" height="7" rx="2.5" fill="currentColor" opacity="0.6"/>
-            <rect x="5" y="50" width="50" height="7" rx="2.5" fill="currentColor" opacity="0.6"/>
-          </svg>
-        </div>
-        <div>
-          <div class="brand-name">أعمدة البيت</div>
-          <div class="brand-sub">تجارة الأخشاب</div>
-        </div>
+<div id="mainApp" class="page">
+  <nav class="top-nav">
+    <div class="nav-brand">
+      <div class="nav-logo-official"><img id="navLogoImg" class="nav-logo-img" alt="HP"></div>
+      <div class="nav-title"><span class="nav-company">أعمدة البيت</span><span class="nav-sub">Home Pillars</span></div>
+    </div>
+    <div class="nav-center">
+      <div class="search-bar">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" id="globalSearch" placeholder="بحث بالاسم أو رقم الهاتف..." oninput="globalSearchFn()">
+        <div class="search-results" id="searchResults"></div>
       </div>
-
-      <div class="hdr-search">
-        <span class="si">🔍</span>
-        <input id="srch" type="text" placeholder="ابحث بالاسم، الهاتف، الكلمات المفتاحية..." oninput="render()">
+    </div>
+    <div class="nav-actions">
+      <div class="nav-user-info" onclick="showSection('profile')" title="الملف الشخصي">
+        <div class="nav-avatar" id="navAvatar">&#128100;</div>
+        <div class="nav-user-text"><span class="nav-user-name" id="navUserName"></span><span class="nav-user-badge" id="navUserBadge"></span></div>
       </div>
+      <button class="nav-btn notif-btn" id="notifBtn" onclick="showSection('requests')" style="display:none">&#128276;<span class="notif-count" id="notifCount">0</span></button>
+      <button class="nav-btn" onclick="logout()" title="خروج">&#128682;</button>
+      <button class="hamburger" id="hamburger" onclick="toggleSidebar()">&#9776;</button>
+    </div>
+  </nav>
 
-      <div class="hdr-actions">
-        <!-- theme toggle -->
-        <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="تغيير الثيم">🌙</button>
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo-section">
+        <img id="sidebarLogoImg" class="sidebar-logo" alt="Home Pillars">
+        <div class="sidebar-company">أعمدة البيت</div>
+        <div class="sidebar-company-en">Home Pillars</div>
+      </div>
+      <div class="sidebar-menu">
+        <a class="menu-item active" onclick="showSection('dashboard')" data-section="dashboard"><span class="menu-icon">&#127968;</span><span>لوحة التحكم</span></a>
+        <a class="menu-item" onclick="showSection('customers')" data-section="customers"><span class="menu-icon">&#128101;</span><span>الزبائن</span></a>
+        <a class="menu-item" onclick="showSection('map')" data-section="map"><span class="menu-icon">&#128506;</span><span>خريطة المسار</span></a>
+        <a class="menu-item" onclick="showSection('categories')" data-section="categories"><span class="menu-icon">&#127991;</span><span>التصنيفات</span></a>
+        <a class="menu-item" onclick="showSection('profile')" data-section="profile"><span class="menu-icon">&#128100;</span><span>الملف الشخصي</span></a>
+        <div class="menu-divider"></div>
+        <a class="menu-item admin-menu" id="requestsMenu" onclick="showSection('requests')" data-section="requests" style="display:none"><span class="menu-icon">&#128203;</span><span>طلبات التسجيل</span><span class="menu-badge" id="menuRequestsBadge" style="display:none">0</span></a>
+        <a class="menu-item admin-menu" id="pendingCustMenu" onclick="showSection('pending-customers')" data-section="pending-customers" style="display:none"><span class="menu-icon">&#9203;</span><span>طلبات الزبائن</span><span class="menu-badge" id="menuPendingCustBadge" style="display:none">0</span></a>
+        <a class="menu-item admin-menu" id="usersMenu" onclick="showSection('users')" data-section="users" style="display:none"><span class="menu-icon">&#9881;</span><span>إدارة المستخدمين</span></a>
+        <a class="menu-item admin-menu" id="settingsMenu" onclick="showSection('settings')" data-section="settings" style="display:none"><span class="menu-icon">&#127912;</span><span>الإعدادات</span></a>
+      </div>
+      <div class="sidebar-footer"><div class="sync-indicator" id="syncIndicator"><span class="sync-dot"></span><span>متزامن</span></div></div>
+    </aside>
 
-        <!-- pending requests (admin/subadmin only) -->
-        <button class="icon-btn" id="pendingBtn" onclick="openPending()" title="الطلبات المعلقة" style="display:none">
-          📥<div class="notif-badge" id="pendingDot" style="display:none"></div>
-        </button>
+    <main class="main-content">
+      <section id="sec-dashboard" class="content-section active">
+        <div class="section-header"><div><h2>لوحة التحكم</h2><span class="section-date" id="currentDate"></span></div></div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon">&#128101;</div><div class="stat-info"><div class="stat-num" id="statTotal">0</div><div class="stat-label">إجمالي الزبائن</div></div></div>
+          <div class="stat-card"><div class="stat-icon">&#127991;</div><div class="stat-info"><div class="stat-num" id="statCats">0</div><div class="stat-label">التصنيفات</div></div></div>
+          <div class="stat-card"><div class="stat-icon">&#128106;</div><div class="stat-info"><div class="stat-num" id="statUsers">0</div><div class="stat-label">المستخدمون</div></div></div>
+          <div class="stat-card" id="statPendingCard" style="display:none"><div class="stat-icon">&#9203;</div><div class="stat-info"><div class="stat-num" id="statPending">0</div><div class="stat-label">طلبات معلقة</div></div></div>
+        </div>
+        <div class="dash-grid">
+          <div class="dash-card"><div class="dash-card-header"><h3>آخر الزبائن المضافين</h3></div><div id="recentCustomers" class="recent-list"></div></div>
+          <div class="dash-card"><div class="dash-card-header"><h3>الزبائن حسب التصنيف</h3></div><div id="catChart" class="cat-chart"></div></div>
+        </div>
+      </section>
 
-        <!-- user chip -->
-        <div class="user-chip" onclick="openUserMenu()">
-          <div class="uc-av" id="ucAv">م</div>
-          <div>
-            <div class="uc-name" id="ucName">المشرف</div>
-            <div class="uc-role" id="ucRole">مشرف رئيسي</div>
+      <section id="sec-customers" class="content-section">
+        <div class="section-header"><h2>إدارة الزبائن</h2><div class="header-actions"><select id="filterCat" onchange="renderCustomers()" class="filter-select"><option value="">كل التصنيفات</option></select><button class="btn-primary" onclick="openAddCustomer()">+ إضافة زبون</button></div></div>
+        <div class="search-customers"><input type="text" id="custSearch" placeholder="بحث بالاسم أو رقم الهاتف..." oninput="renderCustomers()"></div>
+        <div class="customers-grid" id="customersGrid"></div>
+      </section>
+
+      <section id="sec-map" class="content-section">
+        <div class="section-header"><h2>خريطة المسار الذكي</h2></div>
+        <div class="map-controls">
+          <div class="map-point"><label>نقطة البداية</label><input type="text" id="startPoint" placeholder="عنوان البداية"><button class="btn-sm" onclick="geocodeStart()">تحديد</button></div>
+          <div class="map-point"><label>نقطة النهاية</label><input type="text" id="endPoint" placeholder="المستودع / البيت"><button class="btn-sm" onclick="geocodeEnd()">تحديد</button></div>
+          <div class="map-point full-col"><label>اختيار الزبائن للمسار</label><div id="routeCustomerSelect" class="route-cust-list"></div></div>
+          <button class="btn-primary full-col" onclick="calcRoute()">احسب المسار الامثل</button>
+          <div id="routeInfo" class="route-info"></div>
+        </div>
+        <div class="map-container"><div id="googleMap" style="width:100%;height:100%;"></div></div>
+      </section>
+
+      <section id="sec-categories" class="content-section">
+        <div class="section-header"><h2>إدارة التصنيفات</h2><button class="btn-primary" id="addCatBtn" onclick="openAddCategory()">+ إضافة تصنيف</button></div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </section>
+
+      <section id="sec-profile" class="content-section">
+        <div class="section-header"><h2>الملف الشخصي</h2></div>
+        <div class="profile-card">
+          <div class="profile-avatar-section">
+            <div class="profile-avatar" id="profileAvatar">&#128100;</div>
+            <button class="btn-sm" onclick="toggleAvatarPicker()">تغيير الرمز</button>
+            <div class="avatar-emoji-picker" id="avatarPicker" style="display:none">
+              <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:12px">اختر رمزاً</p>
+              <div class="emoji-grid" id="emojiGrid"></div>
+            </div>
+          </div>
+          <div class="profile-form">
+            <div class="form-group"><label>الاسم الكامل</label><input type="text" id="profileName" placeholder="اسمك الكامل"></div>
+            <div class="form-group"><label>اسم المستخدم</label><input type="text" id="profileUsername" disabled style="opacity:0.6"></div>
+            <div class="form-group"><label>الصلاحية</label><input type="text" id="profileRole" disabled style="opacity:0.6"></div>
+            <div class="form-group"><label>كلمة المرور الجديدة (اتركها فارغة للإبقاء)</label><input type="password" id="profilePassword" placeholder="كلمة المرور الجديدة"></div>
+            <button class="btn-primary" onclick="saveProfile()">حفظ التغييرات</button>
           </div>
         </div>
+      </section>
 
-        <!-- add button -->
-        <button class="btn-primary" id="addBtn" onclick="openAdd()">
-          <span style="font-size:16px">＋</span>
-          <span>إضافة زبون</span>
-        </button>
-      </div>
-    </div>
-  </header>
+      <section id="sec-requests" class="content-section">
+        <div class="section-header"><h2>طلبات تسجيل الأعضاء</h2></div>
+        <div id="requestsList"></div>
+      </section>
 
-  <main class="main">
-    <!-- STATS -->
-    <div class="stats">
-      <div class="sc"><div class="sc-icon">👥</div><div class="sc-num" id="sTotal">0</div><div class="sc-lbl">إجمالي الزبائن</div></div>
-      <div class="sc"><div class="sc-icon">📍</div><div class="sc-num" id="sRegs">0</div><div class="sc-lbl">المناطق</div></div>
-      <div class="sc"><div class="sc-icon">🔍</div><div class="sc-num" id="sFiltered">0</div><div class="sc-lbl">النتائج الحالية</div></div>
-      <div class="sc"><div class="sc-icon">📅</div><div class="sc-num" id="sToday">0</div><div class="sc-lbl">مضاف اليوم</div></div>
-    </div>
+      <section id="sec-pending-customers" class="content-section">
+        <div class="section-header"><h2>طلبات إضافة زبائن</h2></div>
+        <div id="pendingCustomersList"></div>
+      </section>
 
-    <!-- TOOLBAR -->
-    <div class="toolbar">
-      <div class="filter-scroll" id="ftabs"></div>
-      <button class="icon-btn" id="vbtn" onclick="toggleView()" title="تغيير العرض" style="flex-shrink:0">⊞</button>
-    </div>
+      <section id="sec-users" class="content-section">
+        <div class="section-header"><h2>إدارة المستخدمين</h2><button class="btn-primary" onclick="openAddUser()">+ إضافة مستخدم</button></div>
+        <div class="users-list" id="usersList"></div>
+      </section>
 
-    <!-- GRID -->
-    <div class="grid" id="grid"></div>
-  </main>
-</div>
-
-<!-- ══════════════════════════════════════
-     MODALS
-══════════════════════════════════════ -->
-
-<!-- ADD / EDIT CUSTOMER -->
-<div class="ov" id="cModal">
-  <div class="modal">
-    <div class="mh"><div class="mt" id="mTitle">➕ إضافة زبون</div><button class="bx" onclick="closeCM()">✕</button></div>
-    <div class="mb">
-      <div class="fg"><label class="fl">الاسم <span class="req">*</span></label><input class="fi" id="fName" placeholder="اسم الزبون الكامل"></div>
-      <div class="fg"><label class="fl">رقم الهاتف <span class="opt">(اختياري)</span></label><input class="fi" id="fPhone" placeholder="07xxxxxxxx" dir="ltr"></div>
-      <div class="fg"><label class="fl">رابط الموقع <span class="req">*</span></label><input class="fi" id="fUrl" placeholder="https://maps.google.com/..." dir="ltr"></div>
-      <div class="fg">
-        <label class="fl">المنطقة <span class="req">*</span></label>
-        <div class="rr">
-          <select class="fs" id="fReg"><option value="">— اختر المنطقة —</option></select>
-          <button class="btn-sm" onclick="quickReg()">＋ منطقة</button>
+      <section id="sec-settings" class="content-section">
+        <div class="section-header"><h2>إعدادات المظهر</h2></div>
+        <div class="settings-grid">
+          <div class="setting-card"><h3>ألوان الموقع</h3><div class="color-pickers"><label>اللون الرئيسي<input type="color" id="colorPrimary" value="#e63946" onchange="applyColors()"></label><label>لون الخلفية<input type="color" id="colorSecondary" value="#0d0d0d" onchange="applyColors()"></label></div><button class="btn-sm" style="margin-top:12px" onclick="resetColors()">إعادة الضبط</button></div>
+          <div class="setting-card"><h3>مفتاح Google Maps API</h3><input type="text" id="mapsKeyInput" placeholder="أدخل مفتاح API" class="setting-input"><button class="btn-primary" onclick="saveMapsKey()" style="margin-top:10px;width:100%">حفظ وتحميل الخريطة</button><small style="color:var(--text-muted);display:block;margin-top:8px">احصل على مفتاح مجاني من Google Cloud Console</small></div>
+          <div class="setting-card"><h3>الشعار الرسمي</h3><div style="text-align:center;padding:10px"><img id="settingsLogoImg" style="max-width:140px;border-radius:16px;background:#000;padding:10px" alt="Home Pillars"></div><p style="color:var(--text-muted);font-size:0.8rem;text-align:center">أعمدة البيت - Home Pillars</p></div>
         </div>
-      </div>
-      <div class="fg"><label class="fl">ملاحظات <span class="opt">(اختياري)</span></label><textarea class="fta" id="fNotes" placeholder="أي معلومات إضافية..."></textarea></div>
-      <div class="fnote warn" id="pendingNote" style="display:none">⏳ سيُرسل طلبك للمشرف للموافقة عليه قبل الإضافة</div>
-      <div class="mf">
-        <button class="bsave" onclick="saveC()" id="saveBtn">💾 حفظ</button>
-        <button class="bcanc" onclick="closeCM()">إلغاء</button>
-      </div>
-    </div>
+      </section>
+    </main>
   </div>
 </div>
 
-<!-- PENDING REQUESTS -->
-<div class="ov" id="pendingModal">
-  <div class="modal modal-lg">
-    <div class="mh"><div class="mt">📥 الطلبات المعلقة</div><button class="bx" onclick="closeM('pendingModal')">✕</button></div>
-    <div class="mb">
-      <!-- pending customers -->
-      <div class="section-lbl">طلبات إضافة زبائن</div>
-      <div id="pendingCList"></div>
-
-      <!-- pending registrations (admin only) -->
-      <div id="pendingRegWrap">
-        <hr class="divider">
-        <div class="section-lbl">طلبات تسجيل حسابات جديدة</div>
-        <div id="pendingRegList"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- USER MENU -->
-<div class="ov" id="userMenuModal">
+<div class="modal-overlay" id="customerModal">
   <div class="modal">
-    <div class="mh"><div class="mt">👤 حسابي</div><button class="bx" onclick="closeM('userMenuModal')">✕</button></div>
-    <div class="mb">
-      <!-- user info -->
-      <div style="display:flex;align-items:center;gap:14px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:18px;">
-        <div style="width:52px;height:52px;border-radius:50%;background:var(--bg4);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;" id="umAv">م</div>
-        <div>
-          <div style="font-size:16px;font-weight:700;" id="umName"></div>
-          <div style="font-size:13px;color:var(--text2);margin-top:3px;" id="umMeta"></div>
-        </div>
-      </div>
-
-      <!-- menu options -->
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        <button class="btn-sm" style="width:100%;text-align:right;padding:13px 16px;" onclick="closeM('userMenuModal');openSecurity()">🔐 إعدادات الأمان</button>
-        <div id="adminMenuItems"></div>
-        <hr class="divider" style="margin:4px 0;">
-        <button class="btn-sm" style="width:100%;text-align:right;padding:13px 16px;color:var(--red);" onclick="doLogout()">🚪 تسجيل الخروج</button>
-      </div>
+    <div class="modal-header"><h3 id="customerModalTitle">إضافة زبون</h3><button class="modal-close" onclick="closeModal('customerModal')">x</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>اسم الزبون <span class="required">*</span></label><input type="text" id="custName" placeholder="اسم الزبون الكامل"></div>
+      <div class="form-group"><label>رابط الموقع <span class="required">*</span></label><input type="url" id="custUrl" placeholder="https://maps.google.com/..."><button class="btn-sm" style="margin-top:6px" onclick="extractCoordsFromUrl()">استخراج الاحداثيات تلقائيا</button></div>
+      <div class="form-group"><label>رقم الهاتف</label><input type="tel" id="custPhone" placeholder="07xxxxxxxx"></div>
+      <div class="form-group"><label>التصنيف</label><select id="custCategory"><option value="">بدون تصنيف</option></select></div>
+      <div class="form-group"><label>الإحداثيات</label><div class="coords-row"><input type="number" id="custLat" placeholder="خط العرض" step="any"><input type="number" id="custLng" placeholder="خط الطول" step="any"></div></div>
+      <div class="form-group"><label>ملاحظات</label><textarea id="custNotes" placeholder="ملاحظات..." rows="3"></textarea></div>
+      <div id="custPendingNote" style="display:none;background:rgba(243,156,18,0.1);border:1px solid rgba(243,156,18,0.3);border-radius:8px;padding:10px;font-size:0.85rem;color:var(--warning)">سيُرسل هذا الزبون للمشرف للموافقة أولاً</div>
     </div>
+    <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('customerModal')">إلغاء</button><button class="btn-primary" onclick="saveCustomer()">حفظ</button></div>
   </div>
 </div>
 
-<!-- SECURITY SETTINGS -->
-<div class="ov" id="secModal">
+<div class="modal-overlay" id="categoryModal">
   <div class="modal">
-    <div class="mh"><div class="mt">🔐 إعدادات الأمان</div><button class="bx" onclick="closeM('secModal')">✕</button></div>
-    <div class="mb">
-      <!-- Change username -->
-      <div class="sec-section">
-        <div class="sec-title">👤 <span>تغيير اسم المستخدم</span></div>
-        <div class="fg"><label class="fl">اسم المستخدم الحالي <span class="req">للتأكيد</span></label><input class="fi" id="secCurrentU" placeholder="أدخل اسمك الحالي"></div>
-        <div class="fg"><label class="fl">اسم المستخدم الجديد</label><input class="fi" id="secNewU" placeholder="الاسم الجديد"></div>
-        <div class="fg"><label class="fl">كلمة المرور <span class="req">للتأكيد</span></label><input class="fi" type="password" id="secPwdU" placeholder="••••••••"></div>
-        <button class="bsave" onclick="changeUsername()" style="width:100%">تغيير الاسم</button>
-      </div>
-
-      <!-- Change password -->
-      <div class="sec-section">
-        <div class="sec-title">🔑 <span>تغيير كلمة المرور</span></div>
-        <div class="fg"><label class="fl">كلمة المرور الحالية</label><input class="fi" type="password" id="secOldP" placeholder="••••••••"></div>
-        <div class="fg"><label class="fl">كلمة المرور الجديدة</label><input class="fi" type="password" id="secNewP" placeholder="••••••••"></div>
-        <div class="fg"><label class="fl">تأكيد كلمة المرور الجديدة</label><input class="fi" type="password" id="secConfP" placeholder="••••••••"></div>
-        <button class="bsave" onclick="changePassword()" style="width:100%">تغيير كلمة المرور</button>
-      </div>
+    <div class="modal-header"><h3 id="categoryModalTitle">إضافة تصنيف</h3><button class="modal-close" onclick="closeModal('categoryModal')">x</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>اسم التصنيف *</label><input type="text" id="catName" placeholder="مثال: شرق عمّان"></div>
+      <div class="form-group"><label>اللون</label><input type="color" id="catColor" value="#e63946"></div>
+      <div class="form-group"><label>الوصف</label><input type="text" id="catDesc" placeholder="وصف مختصر"></div>
     </div>
+    <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('categoryModal')">إلغاء</button><button class="btn-primary" onclick="saveCategory()">حفظ</button></div>
   </div>
 </div>
 
-<!-- USERS MANAGEMENT (admin) -->
-<div class="ov" id="usersModal">
-  <div class="modal modal-lg">
-    <div class="mh"><div class="mt">👥 إدارة المستخدمين</div><button class="bx" onclick="closeM('usersModal')">✕</button></div>
-    <div class="mb">
-      <div class="section-lbl">جميع المستخدمين</div>
-      <div id="usersList"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ACTIVITY LOG -->
-<div class="ov" id="logModal">
-  <div class="modal modal-lg">
-    <div class="mh"><div class="mt">📋 سجل النشاط</div><button class="bx" onclick="closeM('logModal')">✕</button></div>
-    <div class="mb">
-      <div id="logList"></div>
-    </div>
-  </div>
-</div>
-
-<!-- REGION MANAGER -->
-<div class="ov" id="rModal">
+<div class="modal-overlay" id="userModal">
   <div class="modal">
-    <div class="mh"><div class="mt">🗂️ إدارة التصنيفات</div><button class="bx" onclick="closeM('rModal')">✕</button></div>
-    <div class="mb">
-      <div id="rList" style="max-height:320px;overflow-y:auto;margin-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--bg4) transparent;"></div>
-      <div class="rr">
-        <input class="fi" id="nri" placeholder="اسم منطقة جديدة..." style="flex:1" onkeydown="if(event.key==='Enter')addReg()">
-        <button class="bsave" style="width:auto;padding:11px 16px;font-size:13px" onclick="addReg()">إضافة</button>
-      </div>
+    <div class="modal-header"><h3 id="userModalTitle">إضافة مستخدم</h3><button class="modal-close" onclick="closeModal('userModal')">x</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>الاسم الكامل *</label><input type="text" id="userName" placeholder="الاسم الكامل"></div>
+      <div class="form-group"><label>اسم المستخدم *</label><input type="text" id="userUsername" placeholder="username"></div>
+      <div class="form-group"><label>كلمة المرور *</label><input type="password" id="userPassword" placeholder="كلمة المرور"></div>
+      <div class="form-group"><label>الصلاحية</label><select id="userRole"><option value="member">عضو</option><option value="assistant">مساعد المشرف</option><option value="admin">مشرف</option></select></div>
     </div>
+    <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('userModal')">إلغاء</button><button class="btn-primary" onclick="saveUser()">حفظ</button></div>
   </div>
 </div>
 
-<!-- SETTINGS -->
-<div class="ov" id="settingsModal">
-  <div class="modal">
-    <div class="mh"><div class="mt">⚙️ الإعدادات</div><button class="bx" onclick="closeM('settingsModal')">✕</button></div>
-    <div class="mb">
-      <div class="sec-section">
-        <div class="sec-title">🏢 <span>شعار الشركة</span></div>
-        <div style="border:2px dashed var(--border2);border-radius:12px;padding:22px;text-align:center;cursor:pointer;transition:var(--t);position:relative;" id="logoArea">
-          <input type="file" accept="image/*" onchange="upLogo(event)" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;">
-          <div id="logoWrap" style="font-size:28px;margin-bottom:8px;">🏢</div>
-          <div style="font-size:13px;color:var(--text3);">اضغط لرفع شعارك<br><small>PNG · JPG · SVG</small></div>
-        </div>
-      </div>
-      <button class="bsave" style="width:100%" onclick="closeM('settingsModal')">تم ✓</button>
-    </div>
-  </div>
-</div>
-
-<!-- TOAST CONTAINER -->
-<div class="toast-wrap" id="toastWrap"></div>
-
-<!-- ══════════════════════════════════════
-     SCRIPT
-══════════════════════════════════════ -->
-
+<div class="toast-container" id="toastContainer"></div>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 <script src="app.js"></script>
 </body>
 </html>
